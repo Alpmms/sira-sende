@@ -1,0 +1,9 @@
+# Notice
+
+- **Typeface**: Andika 6.0.2 by SIL International, SIL Open Font License 1.1 (`fonts/OFL.txt`), taken from the `@fontsource/andika` package.
+- **Design guidance read while making this app** (no code or assets copied): anthropics/skills `frontend-design`, `webapp-testing`; Leonxlnx/taste-skill (MIT); alchaincyf/huashu-design (MIT); obra/superpowers (MIT); dickwu/apple-design-skill (MIT); nateherkai/scroll-craft (MIT). The stylesheet was scanned with funboy322/avoid-ai-design (MIT).
+- **Display typeface**: Unbounded, The Unbounded Project Authors, SIL Open Font License 1.1 (`fonts/OFL-Unbounded.txt`), from `@fontsource/unbounded`.
+- Puppets, scenes, film, icons and the app icon were modelled for this project in Blender 4 (`art/`). The pictures on the cards in them are Fluent Emoji, see below.
+- **Card pictures** (`img/`): Fluent Emoji by Microsoft, MIT License (`img/LICENSE.txt`), as packaged by LobeHub in `@lobehub/fluent-emoji-3d` 1.1.0 (MIT). They are 3D illustrations, not photographs; the published studies did not use them.
+- The teaching procedures come from the articles listed in the README. Their text, figures and rating scales are not reproduced here.
+- `data.js` contains percentages read off Figure 1 of Koldas et al. (2024), doi:10.1002/bin.2069 (CC BY-NC), used to test the rules.

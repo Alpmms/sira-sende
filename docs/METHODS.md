@@ -1,0 +1,52 @@
+# Methods
+
+**Unit of analysis.** A = completed baseline sessions. B = completed training sessions at the protocol's last step (`IND` for reciprocal tacting, `d5` for "What is this?"). Prompted and stopped sessions are excluded, and so are sessions left out by hand. Leaving a session out requires a reason, which is logged and exported; report it.
+
+| Index | Definition used in `effect()` |
+|---|---|
+| NAP | (pairs with B > A + half of ties) / all A×B pairs |
+| Tau | (pairs with B > A − pairs with B < A) / all pairs |
+| Tau-U | Tau with the baseline trend S(A) subtracted from the numerator; can fall outside −1 to 1 |
+| PND | share of B sessions above the highest A session |
+
+All four saturate when A and B do not overlap. They do not measure the size of a change.
+
+**Agreement.** Trial by trial: both observers chose the same response code (and the same "known card" mark). Cohen's kappa is pooled over a learner's scored trials and is undefined when neither observer varies.
+
+**By card and by place.** Only for trials about one unknown card, or with a single card. Percentages are per card and per position of the target. They are descriptive: there are few trials per cell, so treat a difference as a reason to look, not as a finding.
+
+**Phase statistics.** Median, range, Theil-Sen slope in points per session, and the share of points within 25% of the phase median. A common convention calls a phase stable when that share is at least 80%.
+
+**Conservative dual criterion (CDC).** Fisher, Kelley and Lomas (2003), doi:10.1901/jaba.2003.36-387, for an expected increase. The baseline mean line and the split-middle line are raised by 0.25 baseline standard deviations (n - 1) and extended. Unprompted sessions at the last step that lie above both lines are counted and compared with a binomial distribution (p = .5, one-sided, below .05). The split-middle line joins the medians of the two baseline halves; the middle point is left out when the number is odd, and the line is not re-adjusted. At least 3 baseline and 5 later sessions. Session numbers are the learner's own.
+
+**Flags.** Rules of thumb of this software, not published cut-offs: 14 days without a session; baseline up 20 points over the last three sessions; five sessions on one help step; two of the last five sessions stopped by the child; no second observer after five sessions; integrity or agreement below 80%; one board position 40 points below another with at least five trials each.
+
+**Blind rating.** Order is random per rater, codes are hidden and phases are called A and B. Agreement is the share of rater pairs giving the same answer (yes, unclear, no), not corrected for chance.
+
+**Sound and movement.** The setting is stored with every session (`sound_and_movement`) and exported, because it may change the reinforcing value of praise. Keep it constant within a study, or treat a change as a departure.
+
+**Paper sessions** hold date, phase, step and percent only (`entered_from_paper` = 1). They count in graphs and statistics, not in trial data, agreement or integrity.
+
+**Case files** carry a SHA-256 of the learner record, so accidental changes are noticed. It is not a signature.
+
+**Talk buttons.** In `buttons` mode the child's tap is the response and `child_tap_ms` runs from the adult pressing "Said it" to the tap. In "What is this?" the board offers one button, so a high rate may reflect the only choice available; the trials where asking is not needed are the check on this. Data from different answer modes should not be pooled. The published studies used spoken answers.
+
+**Opinions (social validity).** Five statements for the adult (1 to 5) and two questions for the child (three faces), written for this app. They have no evidence of reliability or validity. Use a published scale if the study depends on it.
+
+**Integrity.** Observer-scored steps done correctly / applicable steps (cards, instruction, prompt, consequence).
+
+**Design checks.** The original What Works Clearinghouse criteria: at least 3 cases, 3 start points, 5 points per phase (3–4 with reservations), second-observer data in every phase, mean agreement of at least 80%. WWC 5.0 is stricter; check it separately.
+
+**Staggering.** With the option on, a learner's training starts once the previous learner in the same protocol meets the training criterion.
+
+**Criterion table.** Exact probability of a run of 3 or 4 sessions with at least 4 of 5 correct within 20 sessions, for a constant true accuracy and independent trials.
+
+**Measurement lab.** An alternating process with exponential durations and pauses over 600 s. Average errors come from 300 fixed seeds.
+
+**Fingerprint.** SHA-256 of the engine version, rule tables, criterion, observer share, staggering, study name, learner order and teaching wording. It is stored with every session. The file is on the user's device and can be edited, so for real preregistration deposit the fingerprint with an independent registry such as OSF.
+
+## Data dictionary: trials.csv
+
+`learner` code · `sample_learner` 1 = made-up sample · `protocol_id`, `protocol_name` · `session` · `phase` · `step` step id from the protocol file · `stopped` 1 = ended at the child's wish · `trial` · `trial_type` id from the protocol file · `cards` left to right, English names · `target_position` card the trial is about, 0 = none · `response` id from the protocol file · `asked_about_known_card` · `seconds_to_record` from the adult pressing "Said it" to recording, **not** the child's latency · `child_tap_ms` time to the child's own tap, only with talk buttons · `observer_response` · `ti_*` 1 yes, 0 no, x not applicable
+
+`sessions.csv` adds `percent_correct`, `percent_with_partial`, `counted_trials`, `response_counts`, `incorrect_in_uncounted_trials`, agreement, integrity, departure reason, seed, `protocol_fingerprint`, `plan_fingerprint`, `answer_mode`, `warmup_done`, `excluded_reason` and `note`.

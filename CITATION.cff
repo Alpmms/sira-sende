@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software in research, please cite it together with the articles whose procedures it runs."
+title: "Sıra Sende (Your Turn)"
+version: 0.6.0
+date-released: 2026-12-31
+license: MIT
+type: software
+authors:
+  - name: "Sıra Sende contributors"
+references:
+  - type: article
+    title: "Teaching Turkish children to mand for information in the context of tact instruction"
+    authors: [{family-names: Koldas, given-names: Meral}, {family-names: Sahin, given-names: Serife}, {family-names: Lechago, given-names: Sarah}]
+    journal: "Behavioral Interventions"
+    year: 2024
+    doi: 10.1002/bin.2046
+  - type: article
+    title: "Teaching Reciprocal Tacting to Children With Autism"
+    authors: [{family-names: Koldas, given-names: Meral}, {family-names: Connolly, given-names: Sarah}, {family-names: "Sequeira Cesar de Oliveira", given-names: Juliana}, {family-names: Trapp, given-names: Whitney}, {family-names: Shillingsburg, given-names: "M. Alice"}]
+    journal: "Behavioral Interventions"
+    year: 2024
+    doi: 10.1002/bin.2069
