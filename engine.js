@@ -265,8 +265,13 @@
   function parsePaper(proto, text) {
     const rows = [], bad = [], ph = ['baseline', 'training', 'generalization', 'maintenance']; String(text).split(/\n/).forEach((l, i) => { if (!l.trim()) return; const f = l.split(/[,;\t]/).map(x => x.trim()), pct = Number(String(f[3]).replace('%', '')), okd = /^\d{4}-\d{2}-\d{2}$/.test(f[0]) && !isNaN(Date.parse(f[0])); if (f.length !== 4 || !okd || !ph.includes(f[1]) || f[3] === '' || !(pct >= 0 && pct <= 100) || (f[1] === 'training') !== proto.steps.some(s => s.id === f[2])) { bad.push(i + 1); return; } rows.push({ date: f[0], phase: f[1], step: f[2] || null, pct }); }); return { rows, bad };
   }
-  const VERSION = '0.6.0';
+  /* quick card check: three probes per card, five cards in play at a time, never the same card twice running.
+     When unknown cards are not needed, a card is dropped after its first miss. */
+  function nextProbe(ids, marks, needUnknown, last) {
+    const m = id => marks[id] || [], n = id => m(id).filter(v => v != null).length, open = ids.filter(id => n(id) < 3 && !(m(id).includes(0) && (!needUnknown || m(id).includes(1)))), block = open.slice(0, 5), c = block.filter(id => id !== last); if (!block.length) return null; const pool = c.length ? c : block, low = Math.min(...pool.map(n)); return pool.find(id => n(id) === low);
+  }
+  const VERSION = '0.7.0';
 
-  const E = { VERSION, median, slope, cdc, phaseStats, immediacy, flags, parsePaper, binomTail, itemStats, suggestTier, effect, unprompted, kappa, designCheck, criterionOdds, stream, measure, canon, sha256, mean, def, finalOf, validate, plan, rng, shuffle, score, nextStep, suggest, audit, consequence, ioa, integrity, run };
+  const E = { VERSION, nextProbe, median, slope, cdc, phaseStats, immediacy, flags, parsePaper, binomTail, itemStats, suggestTier, effect, unprompted, kappa, designCheck, criterionOdds, stream, measure, canon, sha256, mean, def, finalOf, validate, plan, rng, shuffle, score, nextStep, suggest, audit, consequence, ioa, integrity, run };
   if (typeof module !== 'undefined' && module.exports) module.exports = E; else root.Engine = E;
 })(typeof self !== 'undefined' ? self : this);

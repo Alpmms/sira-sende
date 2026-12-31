@@ -25,6 +25,12 @@ All four saturate when A and B do not overlap. They do not measure the size of a
 
 **Sound and movement.** The setting is stored with every session (`sound_and_movement`) and exported, because it may change the reinforcing value of praise. Keep it constant within a study, or treat a change as a departure.
 
+**Table mode.** `face_to_face` = 1 when the cards were turned towards the child on a device lying between the two. Card numbers in the adult's instructions are then counted from the adult's side; `target_position` in the data is always from the child's side.
+
+**Quick card check.** Three probes per card with other cards in between. When a protocol needs no unknown cards, a card is dropped after its first miss, so its status stays open instead of "unknown".
+
+**Real-life moments** (`real-life.csv`) are reported by the adult: date, help or no help, place, note. They are uncontrolled reports, not probes of generalization.
+
 **Paper sessions** hold date, phase, step and percent only (`entered_from_paper` = 1). They count in graphs and statistics, not in trial data, agreement or integrity.
 
 **Case files** carry a SHA-256 of the learner record, so accidental changes are noticed. It is not a signature.

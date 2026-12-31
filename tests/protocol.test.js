@@ -61,3 +61,8 @@ test('supervisor flags', () => {
   A.deepEqual(k([s('baseline', 0)], null, [{ place: 1, n: 5, ok: 5 }, { place: 2, n: 5, ok: 1 }]), ['place']);
 });
 test('sessions typed from paper', () => { const r = E.parsePaper(B.rt, '2026-10-03, baseline, , 40\n\n2026-10-04;training;L4;80%\n2026-10-05,training,,80\nx,baseline,,1\n2026-10-06,baseline,,140'); A.deepEqual(r.rows, [{ date: '2026-10-03', phase: 'baseline', step: null, pct: 40 }, { date: '2026-10-04', phase: 'training', step: 'L4', pct: 80 }]); A.deepEqual(r.bad, [4, 5, 6]); });
+
+test('quick card check: three probes, no repeats in a row, misses dropped when unknown cards are not needed', () => {
+  const run = (needU, ok) => { const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g'], m = {}; let last = null, n = 0; for (;;) { const id = E.nextProbe(ids, m, needU, last); if (!id) return { m, n }; if (Object.values(m).filter(v => v.length < 3).length > 1) A.notEqual(id, last); (m[id] = m[id] || []).push(ok(id)); last = id; n++; A.ok(n < 50); } };
+  const a = run(false, id => (id < 'e' ? 1 : 0)); A.deepEqual(a.m.a, [1, 1, 1]); A.deepEqual(a.m.g, [0]); const b = run(true, id => (id < 'e' ? 1 : 0)); A.deepEqual(b.m.g, [0, 0, 0]); A.equal(b.n, 21);
+});

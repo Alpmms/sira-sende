@@ -1,0 +1,26 @@
+# What is still missing
+
+Written plainly, so that nobody mistakes this prototype for a finished product.
+
+## Needs people, not code
+
+1. **No one has used it with a child yet.** There is no evidence of benefit. First step: a short usability trial with 3 to 5 adults, without a child, then a feasibility study with ethics approval.
+2. **No autistic person has reviewed it.** Autistic adults should be asked early, paid for their time, and able to change the goals, not only the colours.
+3. **The author of the methods has not checked the protocols.** Eight open questions are listed in PROTOKOL.md.
+4. **Five languages are unreviewed drafts.** See TRANSLATIONS.md.
+
+## Known limits of the app
+
+- Two published skills only. A child who masters them needs the next step from a specialist.
+- Records live in one browser. Clearing it erases them, so a backup is needed. There is no sync and no password; case files are not encrypted.
+- Real-life moments are reports by the adult. They show whether a skill travels, but they are not measurement.
+- The opinion questions are not a validated scale.
+- Pictures are illustrations. Children who need photographs need their own photos added.
+- Not tested on a physical phone by the developers, and not with a screen reader user.
+
+## Next, in this order
+
+1. Fix what the first five users get stuck on.
+2. A third protocol, chosen with a specialist.
+3. Optional password for case files.
+4. App store packages, if families ask for them.

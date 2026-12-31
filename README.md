@@ -1,5 +1,9 @@
 # Sıra Sende · Your Turn
 
+![Two felt puppets behind three picture cards](icons/share.png)
+
+**[Open it](https://alpmms.github.io/sira-sende/)** · [What is still missing](docs/ROADMAP.md)
+
 Teaching protocols for autistic children as files that run. Two published verbal behaviour procedures are built in; specialists can copy one, change it without code, check it, run it on a phone, and send the file to another team. English, German, French, Spanish, Turkish, Russian. No server, no account, works offline. For phones, tablets and computers.
 
 | Protocol | Source |
@@ -12,6 +16,9 @@ Teaching protocols for autistic children as files that run. Two published verbal
 ## What it does
 
 - **Today**: one thing at a time. The adult's turn shows the sentence to say; the child's turn shows the time and the possible answers. "No response" can only be recorded once the time is over. A session starts only if the child is willing, and the child can stop.
+- **Phone on the table**: sit face to face. The cards face the child, the sentence faces the adult, and a light shows whose turn it is. The screen stays on during a session.
+- **First session in three steps**: watch the puppets do one turn, find the cards the child knows with a quick check, start.
+- **Real life**: note when the child uses the skill outside a session. The specialist sees it week by week.
 - **For children who do not speak**: record answers given with a device, signs or picture cards, or switch on talk buttons in the app. A tap on them is timed to the millisecond.
 - **Cards**: 70 pictures, own photos, your family's own word for a thing, printing at 7 × 7 cm.
 - **Protocols**: library and editor for trials, sentences, help steps, answers and rules. It lists what is missing, previews a trial, and shows how often a weak learner would pass your criterion by chance.
