@@ -24,6 +24,8 @@ Teaching protocols for autistic children as files that run. Two published verbal
 - **Reminders**: a calendar file with an alarm, and on Android a notice from the installed app. The text never mentions a child.
 - **The child decides too**: buttons for break, all done and other cards under the pictures; the child picks what comes after the session and a few cards; "first cards, then ..." stays in view.
 - **Photos of real things**: up to three per card, stored only on the device. The last one is kept for the generalization phase.
+- **Camera inside the app**: live picture with a square frame, front and back lens, light and zoom where the phone allows it, then crop, turn and brighten. It warns about dark or possibly blurred pictures. It starts only on a press and stops when you leave; nothing is uploaded.
+- **Your own objects**: photograph anything the child uses, write its name, see the sentence it makes, and it is a card. It can be removed again without touching finished sessions.
 - **Photo round**: twenty objects, one after another, with a short hint for each of the three photos. Nothing is uploaded.
 - **Learn the buttons**: six short questions show whether the child knows what break, all done and other cards do. In a real session every press is respected, whatever the result.
 - **Safe records**: a second copy in the browser, ten dated copies to go back to, photos in their own store, protection when two tabs are open, a rescue screen, and a button that erases everything from the device.

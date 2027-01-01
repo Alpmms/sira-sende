@@ -18,6 +18,7 @@ Written plainly, so that nobody mistakes this prototype for a finished product.
 - Reminders from the app are not exact: only the phone's calendar is dependable, and on iPhone it is the only way while the app is closed.
 - Real-life moments are reports by the adult. They show whether a skill travels, but they are not measurement.
 - The opinion questions are not a validated scale.
+- The camera was tested with a simulated lens, not on a physical phone. The app does not recognise objects: the adult writes the name.
 - Pictures are illustrations. Photos must be taken by the user; the app has none of its own.
 - The check for the break, all done and other cards buttons is this app's own idea. No child has tried it and nobody has validated it.
 - The study papers are drafts written without a lawyer or an ethics committee.

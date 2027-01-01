@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software in research, please cite it together with the articles whose procedures it runs."
 title: "Sıra Sende (Your Turn)"
-version: 0.10.0
+version: 0.11.0
 date-released: 2026-12-31
 license: MIT
 type: software
