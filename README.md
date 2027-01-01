@@ -13,6 +13,12 @@ Teaching protocols for autistic children as files that run. Two published verbal
 
 > **Research prototype.** Not endorsed by the authors of the methods. No benefit to children has been shown with this app. For use under a behaviour analyst or special educator. Non-English wording is an unreviewed draft: see [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md).
 
+## Open it
+
+- App: https://alpmms.github.io/sira-sende/ (iPhone: Safari, Share, Add to Home Screen. Android: Chrome, three dots, Install app.)
+- Research portal for professors and analysts: https://alpmms.github.io/sira-sende/portal.html
+- Needs iOS 15 or later, or an up-to-date Chrome.
+
 ## What it does
 
 - **Today**: one thing at a time. The adult's turn shows the sentence to say; the child's turn shows the time and the possible answers. "No response" can only be recorded once the time is over. A session starts only if the child is willing, and the child can stop.
@@ -26,6 +32,7 @@ Teaching protocols for autistic children as files that run. Two published verbal
 - **Photos of real things**: up to three per card, stored only on the device. The last one is kept for the generalization phase.
 - **Camera inside the app**: live picture with a square frame, front and back lens, light and zoom where the phone allows it, then crop, turn and brighten. It warns about dark or possibly blurred pictures. It starts only on a press and stops when you leave; nothing is uploaded.
 - **Your own objects**: photograph anything the child uses, write its name, see the sentence it makes, and it is a card. It can be removed again without touching finished sessions.
+- **Listen to the cards**: names in six languages and the real sound of 21 things. Only cards the child already knows are offered, and plays are counted.
 - **Your own voice**: record words, sentences, buttons and rewards. Silence is cut and loudness evened on the device, and the app uses the recording wherever it would otherwise use the computer's voice.
 - **Move to another phone**: sessions, photos, voices and settings in one file, locked with a 12-character code that only the old phone shows.
 - **Sending by itself (optional)**: an institution can run the small server in [`server/`](server/README.md). It stores locked letters it cannot read. No such server is running for this project.

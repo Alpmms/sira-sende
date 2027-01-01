@@ -49,6 +49,8 @@ All four saturate when A and B do not overlap. They do not measure the size of a
 
 **Voice.** A familiar recorded voice replaces the computer's voice. Whether this changes learning has not been tested here; if it matters for a study, keep it the same for all sessions.
 
+**Listening page.** Hearing the name of an untaught card outside the sessions would be teaching and could raise the baseline. The page therefore offers only cards marked correct three times. `listening.csv` gives the number of plays per card. Real sounds of things are never played in a session: they would be an extra cue that neither article used.
+
 **Research copies.** Session days are counted from the learner's first session (day 1). The learner code, notes, reasons, places, dates, own words and photos are left out; own cards are numbered. A record keeps a random identifier so that a later copy replaces an earlier one. With few participants a record may still be recognisable to somebody who knows the child. In most countries these are health data of a child: collecting them needs a lawful basis, informed consent and ethics approval.
 
 **Quick card check.** Three probes per card with other cards in between. When a protocol needs no unknown cards, a card is dropped after its first miss, so its status stays open instead of "unknown".

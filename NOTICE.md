@@ -9,3 +9,7 @@
 - `data.js` contains percentages read off Figure 1 of Koldas et al. (2024), doi:10.1002/bin.2069 (CC BY-NC), and of Koldas, Sahin & Lechago (2024), doi:10.1002/bin.2046, and values from Table 4 of Özdemir, Sönmez & Koldas (2026), doi:10.1007/s10864-026-09626-x.
 - The pictures `ui/r_*.webp` and `ui/k_*.webp` come from the same MIT-licensed emoji set as the cards (see `img/LICENSE.txt`).
 - The group film is lit with `sunrise.exr` and the desk with `interior.exr`, HDRI files shipped with Blender (CC0).
+
+## Sounds
+
+Spoken names and real sounds of things: see [snd/CREDITS.md](snd/CREDITS.md) for every source and licence.
