@@ -14,12 +14,12 @@ Written plainly, so that nobody mistakes this prototype for a finished product.
 
 - Two published skills only. A child who masters them needs the next step from a specialist.
 - The group mode is this app's own idea. Neither article tested it.
-- Records live in one browser. Clearing it erases them, so a backup is needed. There is no automatic sync: results reach the specialist only when the family sends them, and the portal cannot fetch them.
+- Records live in one browser. It keeps a second copy and dated copies, but clearing the browser data or losing the device erases them all, so a backup file is still needed. There is no automatic sync: results reach the specialist only when the family sends them, and the portal cannot fetch them.
 - Reminders from the app are not exact: only the phone's calendar is dependable, and on iPhone it is the only way while the app is closed.
 - Real-life moments are reports by the adult. They show whether a skill travels, but they are not measurement.
 - The opinion questions are not a validated scale.
 - Pictures are illustrations. Photos must be taken by the user; the app has none of its own.
-- Nobody has checked whether children understand the buttons for break, all done and other cards.
+- The check for the break, all done and other cards buttons is this app's own idea. No child has tried it and nobody has validated it.
 - The study papers are drafts written without a lawyer or an ethics committee.
 - "Where?" and "Who?" exist as example protocols built from Sundberg et al. (2002). No specialist has checked them.
 - Not tested on a physical phone by the developers, and not with a screen reader user. Battery use was measured as processor time and data on a computer, not on a phone.

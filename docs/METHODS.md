@@ -43,6 +43,8 @@ All four saturate when A and B do not overlap. They do not measure the size of a
 
 **Published data in the portal.** `published-data.csv` holds points read off Figure 1 of each teaching article, rounded to the axis marks. In "What is this?" asking and naming are separate columns and `percent_correct` is their sum.
 
+**Button check.** Each of the three needs (rest, stop, other cards) is described twice in random order, with the buttons in a new order each time. The file `button-check.csv` lists the need, the button pressed and whether the adult helped. Two unaided matches out of two is the app's own rule of thumb; guessing alone gives that for one button in 1 of 9 cases. It has not been validated, and it never decides whether a press in a session is honoured.
+
 **Research copies.** Session days are counted from the learner's first session (day 1). The learner code, notes, reasons, places, dates, own words and photos are left out; own cards are numbered. A record keeps a random identifier so that a later copy replaces an earlier one. With few participants a record may still be recognisable to somebody who knows the child. In most countries these are health data of a child: collecting them needs a lawful basis, informed consent and ethics approval.
 
 **Quick card check.** Three probes per card with other cards in between. When a protocol needs no unknown cards, a card is dropped after its first miss, so its status stays open instead of "unknown".
