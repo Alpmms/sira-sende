@@ -18,7 +18,10 @@ Written plainly, so that nobody mistakes this prototype for a finished product.
 - Reminders from the app are not exact: only the phone's calendar is dependable, and on iPhone it is the only way while the app is closed.
 - Real-life moments are reports by the adult. They show whether a skill travels, but they are not measurement.
 - The opinion questions are not a validated scale.
-- Pictures are illustrations. Children who need photographs need their own photos added.
+- Pictures are illustrations. Photos must be taken by the user; the app has none of its own.
+- Nobody has checked whether children understand the buttons for break, all done and other cards.
+- The study papers are drafts written without a lawyer or an ethics committee.
+- "Where?" and "Who?" exist as example protocols built from Sundberg et al. (2002). No specialist has checked them.
 - Not tested on a physical phone by the developers, and not with a screen reader user. Battery use was measured as processor time and data on a computer, not on a phone.
 
 ## Next, in this order

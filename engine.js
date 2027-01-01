@@ -25,8 +25,14 @@
 
   /* ---------- session plan for any protocol ----------
      pools = {known:[ids], unknown:[ids]}; seen counts earlier showings of unknown cards */
-  function plan(proto, pools, seed, seen) {
-    const c = def(proto), r = rng(seed), used = {}, s = { ...(seen || {}) }, kinds = c.session.trials.flatMap(t => Array(t.n).fill(t.type)), apart = c.session.apart || [];
+  /* other cards for one trial, at the child's wish: same kind, same target position, none of the cards just refused */
+  function redraw(proto, trial, pools, seed) {
+    const T = def(proto).types[trial.type], r = rng(seed), no = new Set(trial.cards), k = shuffle(pools.known.filter(c => !no.has(c)), r), u = shuffle(pools.unknown.filter(c => !no.has(c)), r); if (k.length < T.known || u.length < T.unknown) return null;
+    const un = u.slice(0, T.unknown), cards = k.slice(0, T.known); un.slice(1).forEach(q => cards.splice(Math.floor(r() * (cards.length + 1)), 0, q)); if (un.length) cards.splice(T.target === 'unknown' ? trial.target : Math.floor(r() * (cards.length + 1)), 0, un[0]); return { type: trial.type, cards, target: trial.target, swapped: true };
+  }
+  /* prefer: known cards the child chose; they come up first, once more than the others at most */
+  function plan(proto, pools, seed, seen, prefer) {
+    const c = def(proto), r = rng(seed), used = Object.fromEntries((prefer || []).map(k => [k, -1])), s = { ...(seen || {}) }, kinds = c.session.trials.flatMap(t => Array(t.n).fill(t.type)), apart = c.session.apart || [];
     const T = c.types, maxK = Math.max(...c.session.trials.map(t => T[t.type].known)), needU = c.session.trials.reduce((m, t) => Math.max(m, T[t.type].unknown), 0);
     if (pools.known.length < maxK) throw new Error('need-known'); if (pools.unknown.length < needU) throw new Error('need-unknown');
     let order, tries = 0; do { order = shuffle(kinds, r); } while (++tries < 5000 && order.some((k, i) => i && k === order[i - 1] && apart.includes(k)));
@@ -153,6 +159,9 @@
     return prev.mastered ? g : { phase: 'baseline', step: null, why: 'stagger', tier: i };
   }
 
+  /* a draw for a multiple-baseline study: random order, and a different number of starting sessions for each child */
+  function lots(ids, min, seed) { const r = rng(seed), o = shuffle(ids, r); let n = min; return o.map((id, i) => { if (i) n += 2 + Math.floor(r() * 2); else n += Math.floor(r() * 2); return { id, base: n }; }); }
+
   /* ---------- single-case statistics ----------
      A = baseline, B = unprompted training sessions. Higher is better. */
   const mean = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
@@ -270,8 +279,8 @@
   function nextProbe(ids, marks, needUnknown, last) {
     const m = id => marks[id] || [], n = id => m(id).filter(v => v != null).length, open = ids.filter(id => n(id) < 3 && !(m(id).includes(0) && (!needUnknown || m(id).includes(1)))), block = open.slice(0, 5), c = block.filter(id => id !== last); if (!block.length) return null; const pool = c.length ? c : block, low = Math.min(...pool.map(n)); return pool.find(id => n(id) === low);
   }
-  const VERSION = '0.8.0';
+  const VERSION = '0.9.0';
 
-  const E = { VERSION, nextProbe, median, slope, cdc, phaseStats, immediacy, flags, parsePaper, binomTail, itemStats, suggestTier, effect, unprompted, kappa, designCheck, criterionOdds, stream, measure, canon, sha256, mean, def, finalOf, validate, plan, rng, shuffle, score, nextStep, suggest, audit, consequence, ioa, integrity, run };
+  const E = { VERSION, redraw, lots, nextProbe, median, slope, cdc, phaseStats, immediacy, flags, parsePaper, binomTail, itemStats, suggestTier, effect, unprompted, kappa, designCheck, criterionOdds, stream, measure, canon, sha256, mean, def, finalOf, validate, plan, rng, shuffle, score, nextStep, suggest, audit, consequence, ioa, integrity, run };
   if (typeof module !== 'undefined' && module.exports) module.exports = E; else root.Engine = E;
 })(typeof self !== 'undefined' ? self : this);

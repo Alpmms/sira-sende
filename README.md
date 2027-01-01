@@ -22,6 +22,10 @@ Teaching protocols for autistic children as files that run. Two published verbal
 - **For children who do not speak**: record answers given with a device, signs or picture cards, or switch on talk buttons in the app. A tap on them is timed to the millisecond.
 - **Groups**: one phone for two to four children. The turn passes from child to child; each keeps their own protocol, help step, cards and record, and the pictures turn towards the child whose turn it is. One child can stop while the others go on. The starting level is measured one to one.
 - **Reminders**: a calendar file with an alarm, and on Android a notice from the installed app. The text never mentions a child.
+- **The child decides too**: buttons for break, all done and other cards under the pictures; the child picks what comes after the session and a few cards; "first cards, then ..." stays in view.
+- **Photos of real things**: up to three per card, stored only on the device. The last one is kept for the generalization phase.
+- **Real object test**: name real objects before and after training, without help or correction.
+- **For a study**: a random draw of order and baseline length, participant bands, scores of outside scales, drafts of the ethics application, parent consent and preregistration (Turkish, English), and a picture page for the child's own yes or no (six languages).
 - **Cards**: 129 pictures, own photos, your family's own word for a thing, printing at 7 × 7 cm.
 - **Protocols**: library and editor for trials, sentences, help steps, answers and rules. It lists what is missing, previews a trial, and shows how often a weak learner would pass your criterion by chance.
 - **Practice**: questions generated from the protocol file, choosing a recording method, and a measurement lab.

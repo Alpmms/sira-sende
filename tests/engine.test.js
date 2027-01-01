@@ -106,3 +106,17 @@ test('cards: 70 + 59, complete, German and Russian object forms', () => {
   A.deepEqual([g('k14', 'de').n, g('k14', 'de').a], ['ein Löwe', 'einen Löwen']); A.equal(g('k1', 'de').n, 'eine Banane');
   A.deepEqual([g('k9', 'ru').n, g('k9', 'ru').a], ['кошка', 'кошку']); A.equal(g('k32', 'fr').pl, true); A.equal(g('k26', 'en').pl, true); A.equal(g('k1', 'en').pl, false);
 });
+
+test('other cards keep the kind and the place of the target and use none of the refused cards', () => {
+  const P = require('../protocols.js').BUILTIN, pl = { known: Array.from({ length: 12 }, (_, i) => 'k' + i), unknown: Array.from({ length: 6 }, (_, i) => 'u' + i) };
+  for (let s = 1; s < 200; s++) E.plan(P.mfi, pl, s).forEach(x => { const y = E.redraw(P.mfi, x, pl, s); A.equal(y.target, x.target); A.equal(y.cards.length, x.cards.length); A.ok(!y.cards.some(c => x.cards.includes(c))); A.equal(new Set(y.cards).size, y.cards.length); if (x.target >= 0) A.equal(y.cards[y.target][0], 'u'); });
+  A.equal(E.redraw(P.mfi, { type: 'EO', cards: ['k0', 'k1', 'k2', 'u0'], target: 3 }, { known: ['k0', 'k1', 'k2', 'k3'], unknown: ['u0', 'u1'] }, 1), null);
+});
+test('cards the child chose come up, and the rules of the sequence still hold', () => {
+  const P = require('../protocols.js').BUILTIN, pl = { known: Array.from({ length: 20 }, (_, i) => 'k' + i), unknown: [] };
+  for (let s = 1; s < 100; s++) { const p = E.plan(P.rt, pl, s, {}, ['k7', 'k11']), all = p.flatMap(x => x.cards); A.ok(all.includes('k7') && all.includes('k11')); p.forEach(x => A.equal(new Set(x.cards).size, 3)); }
+  A.deepEqual(E.plan(P.rt, pl, 9), E.plan(P.rt, pl, 9, {}, []));
+});
+test('the draw gives everyone a different start, at least the minimum, and can be repeated from its number', () => {
+  const ids = ['a', 'b', 'c', 'd'], firsts = new Set(); for (let s = 1; s < 300; s++) { const l = E.lots(ids, 5, s); A.deepEqual(l, E.lots(ids, 5, s)); A.deepEqual(l.map(x => x.id).sort(), ids); A.ok(l[0].base >= 5); l.forEach((x, i) => { if (i) A.ok(x.base - l[i - 1].base >= 2); }); firsts.add(l[0].id); } A.equal(firsts.size, 4);
+});
