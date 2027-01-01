@@ -3,7 +3,7 @@
 window.makeGroup = x => {
   const { t, esc, S, btn, sw, art, avOf, P, sug, pools, head, begin, finish, save, pc, E, log, lvl0, FX, cur } = x, MAXG = 4; let pick = null, seat = true, ok = false;
   const G = () => S().group, L = id => S().learners.find(l => l.id === id), all = () => (S().draft ? [S().draft, ...G().wait] : G().wait), of = id => all().find(d => d.lid === id), done = d => d.i >= d.plan.length;
-  const next = l => { const g = sug(l), p = P(l.proto); return l.demo && g.phase === 'baseline' ? { phase: 'training', step: p.steps[0].id } : g; }, why = l => { const g = next(l); return g.phase === 'baseline' ? 'gr.base' : pools(l, g.phase).short ? 'fewCards' : ''; };
+  const next = l => { const g = sug(l), p = P(l.proto); return l.demo && g.phase === 'baseline' ? { phase: 'training', step: p.steps[0].id } : g; }, why = l => { const g = next(l), p = P(l.proto); return g.phase === 'baseline' ? 'gr.base' : p.example && !l.demo && !l.exOk ? 'ex2.need' : pools(l, g.phase).short ? 'fewCards' : ''; };
   const ANG = { 2: [90, -90], 3: [90, 180, -90], 4: [90, 180, 180, -90] };
   function vGroup() {
     const ls = S().learners, can = ls.filter(l => !why(l)); if (!pick) pick = can.slice(0, 2).map(l => l.id); pick = pick.filter(id => can.some(l => l.id === id));

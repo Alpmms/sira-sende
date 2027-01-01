@@ -1,6 +1,6 @@
 /* The professor's side: what the articles found, questions only the author can answer, cases and research copies that arrived. */
 window.makePortal = x => {
-  const { t, esc, S, E, D, P, btn, pc, n2, art, flagsOf, dstr, dt, share, log, toCsv, today, valid } = x, doi = d => `<a href="https://doi.org/${d}">doi:${d}</a>`, QN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], num = v => new Intl.NumberFormat(S().ui).format(v);
+  const { t, esc, S, E, D, P, btn, pc, n2, art, flagsOf, dstr, dt, share, log, toCsv, today, valid } = x, doi = d => `<a href="https://doi.org/${d}">doi:${d}</a>`, QN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], num = v => new Intl.NumberFormat(S().ui).format(v);
   const wait = () => S().learners.filter(l => l.guest && (!(l.reviews || []).length || l.reviews[l.reviews.length - 1].n < l.sessions.filter(s => !s.stopped && !s.excluded).length)), open = () => QN.filter(i => !(S().answers[i] && S().answers[i].v));
   /* two lines per child: the question falls while the names rise */
   function two(c, slim) {
@@ -11,10 +11,10 @@ window.makePortal = x => {
   const fig1 = () => `<div class="mfs">${D.mfi.map(c => two(c)).join('')}</div>${key}<span><i style="background:var(--act);border-radius:50%"></i>${t('pa.ask')}</span><span><i style="background:#2c8069"></i>${t('pa.name')}</span></p>`;
   function vDesk() {
     const w = wait(), q = open(), st = S(), k = st.keys;
-    return `<div class="desk0"><div><h1>${t('po.hi')}</h1><p>${t('po.local')}</p></div><img alt="" src="ui/prof.webp"></div>
+    return `<div class="desk0"><div><h1>${t('po.hi')}</h1>${st.relay ? '' : `<p>${t('po.local')}</p>`}</div><img alt="" src="ui/prof.webp"></div>
     <div class="pstat"><a href="#study-team"><b>${w.length}</b><span>${t('po.wait')}</span></a><a href="#papers-ask"><b>${q.length}</b><span>${t('po.qs')}</span></a><a href="#papers-pool"><b>${st.pool.length}</b><span>${t('po.res')}</span></a></div>
     ${w.length ? `<h2>${t('po.wait')}</h2><div class="list">${w.map(l => `<button class="li" data-a="tcase" data-v="${esc(l.id)}">${art(x.avOf(l), 'face')}<span class="grow"><b>${esc(l.code)}</b><br><small>${esc(x.pN(l.proto))}. ${t('le.n', { n: l.sessions.length })}${flagsOf(l).filter(f => f.k !== 'none').length ? '. ' + flagsOf(l).filter(f => f.k !== 'none').map(f => t('fl.' + f.k, { n: f.n })).join(' ') : ''}</small></span></button>`).join('')}</div>` : ''}
-    <div class="sheet lnk"><h2>${t('sh.mine')}</h2><p>${t('sh.mineD')}</p>${k && k.name ? `<p><b>${t('sh.num', { n: Share.number(k.pub, E.sha256) })}</b></p><div class="row">${btn('mylink', t('sh.give'), 'go')}${btn('inbox', t('sh.open'))}</div>` : `<label class="f">${t('sh.name')}<input class="in" id="myname" maxlength="40" autocomplete="off"></label><div class="row" style="margin-top:12px">${btn('mklink', t('sh.make'), 'go')}${btn('inbox', t('sh.open'))}</div>`}<p class="s" style="margin:12px 0 0">${t('sh.lose')}</p></div>
+    <div class="sheet lnk"><h2>${t('sh.mine')}</h2><p>${t('sh.mineD')}</p>${k && k.name ? `<p><b>${t('sh.num', { n: Share.number(k.pub, E.sha256) })}</b></p><div class="row">${btn('mylink', t('sh.give'), 'go')}${btn('inbox', t('sh.open'))}</div>` : `<label class="f">${t('sh.name')}<input class="in" id="myname" maxlength="40" autocomplete="off"></label><div class="row" style="margin-top:12px">${btn('mklink', t('sh.make'), 'go')}${btn('inbox', t('sh.open'))}</div>`}<p class="s" style="margin:12px 0 0">${t('sh.lose')}</p></div>${x.desk()}
     <h2>${t('pa.1')}</h2><p>${t('pa.1d')}</p>${fig1()}<p><a href="#papers">${t('s.papers')}</a></p>`;
   }
   function vPapers() {

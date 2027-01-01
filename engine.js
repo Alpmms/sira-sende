@@ -279,7 +279,7 @@
   function nextProbe(ids, marks, needUnknown, last) {
     const m = id => marks[id] || [], n = id => m(id).filter(v => v != null).length, open = ids.filter(id => n(id) < 3 && !(m(id).includes(0) && (!needUnknown || m(id).includes(1)))), block = open.slice(0, 5), c = block.filter(id => id !== last); if (!block.length) return null; const pool = c.length ? c : block, low = Math.min(...pool.map(n)); return pool.find(id => n(id) === low);
   }
-  const VERSION = '0.11.0';
+  const VERSION = '0.12.0';
 
   const E = { VERSION, redraw, lots, nextProbe, median, slope, cdc, phaseStats, immediacy, flags, parsePaper, binomTail, itemStats, suggestTier, effect, unprompted, kappa, designCheck, criterionOdds, stream, measure, canon, sha256, mean, def, finalOf, validate, plan, rng, shuffle, score, nextStep, suggest, audit, consequence, ioa, integrity, run };
   if (typeof module !== 'undefined' && module.exports) module.exports = E; else root.Engine = E;

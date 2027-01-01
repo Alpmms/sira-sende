@@ -14,7 +14,7 @@ Written plainly, so that nobody mistakes this prototype for a finished product.
 
 - Two published skills only. A child who masters them needs the next step from a specialist.
 - The group mode is this app's own idea. Neither article tested it.
-- Records live in one browser. It keeps a second copy and dated copies, but clearing the browser data or losing the device erases them all, so a backup file is still needed. There is no automatic sync: results reach the specialist only when the family sends them, and the portal cannot fetch them.
+- Records live in one browser. It keeps a second copy and dated copies, but clearing the browser data or losing the device erases them all, so a backup file is still needed. Automatic sending needs a server that an institution runs; the code is in server/, but no such server exists yet, and nobody outside has reviewed it.
 - Reminders from the app are not exact: only the phone's calendar is dependable, and on iPhone it is the only way while the app is closed.
 - Real-life moments are reports by the adult. They show whether a skill travels, but they are not measurement.
 - The opinion questions are not a validated scale.
@@ -30,4 +30,4 @@ Written plainly, so that nobody mistakes this prototype for a finished product.
 1. Fix what the first five users get stuck on.
 2. The author's answers.
 3. A third protocol, chosen with a specialist.
-4. A small server for automatic sync and exact notifications, only if a university or clinic can run it under its own data protection rules.
+4. A university or clinic that runs the server under its own data protection rules.

@@ -45,6 +45,10 @@ All four saturate when A and B do not overlap. They do not measure the size of a
 
 **Button check.** Each of the three needs (rest, stop, other cards) is described twice in random order, with the buttons in a new order each time. The file `button-check.csv` lists the need, the button pressed and whether the adult helped. Two unaided matches out of two is the app's own rule of thumb; guessing alone gives that for one button in 1 of 9 cases. It has not been validated, and it never decides whether a press in a session is honoured.
 
+**Example skills.** "Where?" and "Who?" cannot be started for a real learner until the adult enters which specialist checked them. The name and date go into the method text. The app cannot verify the claim.
+
+**Voice.** A familiar recorded voice replaces the computer's voice. Whether this changes learning has not been tested here; if it matters for a study, keep it the same for all sessions.
+
 **Research copies.** Session days are counted from the learner's first session (day 1). The learner code, notes, reasons, places, dates, own words and photos are left out; own cards are numbered. A record keeps a random identifier so that a later copy replaces an earlier one. With few participants a record may still be recognisable to somebody who knows the child. In most countries these are health data of a child: collecting them needs a lawful basis, informed consent and ethics approval.
 
 **Quick card check.** Three probes per card with other cards in between. When a protocol needs no unknown cards, a card is dropped after its first miss, so its status stays open instead of "unknown".

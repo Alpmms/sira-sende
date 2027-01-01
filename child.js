@@ -1,7 +1,7 @@
 /* What belongs to the child: stop, break and other-card buttons, choosing the reward and some cards, and photos of real things. */
 window.makeChild = x => {
   const { t, esc, I, S, btn, art, E, D, P, FX, pools, pic, card, nm, lvl, talk, save, render, ask, dbtn, tell, log, uid, GR, finish, cur } = x, RW = ['bubbles', 'music', 'ball', 'slide', 'draw', 'puzzle', 'train', 'book', 'water', 'dance', 'snack', 'bike'], MAXSWAP = 3, MAXP = 3;
-  const tl = (l, k) => (I.M[k] || [k])[I.LANGS.indexOf(l.lang)], img = k => `<img alt="" src="ui/${k}.webp">`, say = (l, s) => { if (l.voice) talk(s, l.lang); };
+  const tl = (l, k) => (I.M[k] || [k])[I.LANGS.indexOf(l.lang)], img = k => `<img alt="" src="ui/${k}.webp">`, say = (l, s) => { if (l.voice) talk(s, l.lang); }, rewards = l => offered(l).map(r => ({ s: rname(l, r), p: rpic(l, r) }));
   /* ---------- rewards ---------- */
   const rname = (l, id) => { if (RW.includes(id)) return tl(l, 'rw.' + id); const o = (l.rw || []).find(q => q.id === id); return o ? o.n : ''; }, rpic = (l, id) => (RW.includes(id) ? img('r_' + id) : `<span class="rtxt">${esc(rname(l, id).slice(0, 2))}</span>`);
   const offered = l => { const off = new Set(l.rwOff || []); return [...RW.filter(r => !off.has(r)), ...(l.rw || []).map(r => r.id)]; };
@@ -82,5 +82,5 @@ window.makeChild = x => {
   const out = d => ({ reward: d.reward ? (RW.includes(d.reward) ? d.reward : 'own') : undefined, picked: d.picked && d.picked.length ? d.picked.length : undefined, swaps: d.swaps, breaks: d.breaks, ended: d.ended });
   const endBox = (l, d) => (d.reward && rname(l, d.reward) ? `<div class="now1" lang="${l.lang}">${rpic(l, d.reward)}<b>${esc(rname(l, d.reward))}</b></div>` : '');
   const change = e => { if (e.id === 'lbh') { bt.help = e.checked; return true; } if (e.dataset.shot) { const id = e.dataset.shot; x.cam().open(one(id), [...e.files].slice(0, MAXP - shots(id).length)); return false; } return false; };
-  return { A, change, alone, BT, vShoot, vLearn, vPick, homeBox, bar, vPause, then, strip, endBox, enter, out, shots, rname, photoOf: (id, i) => shots(id)[i == null ? 0 : i] };
+  return { A, change, alone, BT, vShoot, vLearn, vPick, homeBox, bar, vPause, then, strip, endBox, enter, out, shots, rname, rewards, tl, todo: l => todo(l), photoOf: (id, i) => shots(id)[i == null ? 0 : i] };
 };
