@@ -98,9 +98,9 @@ test('every key used in the app exists', () => {
   const fs = require('node:fs'), src = ['app.js', 'editor.js'].map(f => fs.readFileSync(require('node:path').join(__dirname, '..', f), 'utf8')).join('\n');
   for (const m of src.matchAll(/\bt\('([\w.]+)'/g)) A.ok(I.M[m[1]] || m[1].endsWith('.'), m[1]);
 });
-test('cards: 40 + 30, complete, German and Russian object forms', () => {
-  A.equal(D.LIB.filter(c => c.id[0] === 'k').length, 40); A.equal(D.LIB.filter(c => c.id[0] === 'u').length, 30);
-  A.equal(new Set(D.LIB.map(c => c.id)).size, 70); D.LIB.forEach(c => A.equal(c.w.length, 6, c.id));
+test('cards: 70 + 59, complete, German and Russian object forms', () => {
+  A.equal(D.LIB.filter(c => c.id[0] === 'k').length, 70); A.equal(D.LIB.filter(c => c.id[0] === 'u').length, 59);
+  A.equal(new Set(D.LIB.map(c => c.id)).size, 129); D.LIB.forEach(c => A.equal(c.w.length, 6, c.id));
   const g = (id, l) => D.word(D.LIB.find(c => c.id === id), l);
   A.deepEqual([g('k2', 'de').n, g('k2', 'de').a, g('k2', 'de').word], ['ein Apfel', 'einen Apfel', 'Apfel']);
   A.deepEqual([g('k14', 'de').n, g('k14', 'de').a], ['ein Löwe', 'einen Löwen']); A.equal(g('k1', 'de').n, 'eine Banane');

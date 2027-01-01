@@ -6,4 +6,5 @@
 - Puppets, scenes, film, icons and the app icon were modelled for this project in Blender 4 (`art/`). The pictures on the cards in them are Fluent Emoji, see below.
 - **Card pictures** (`img/`): Fluent Emoji by Microsoft, MIT License (`img/LICENSE.txt`), as packaged by LobeHub in `@lobehub/fluent-emoji-3d` 1.1.0 (MIT). They are 3D illustrations, not photographs; the published studies did not use them.
 - The teaching procedures come from the articles listed in the README. Their text, figures and rating scales are not reproduced here.
-- `data.js` contains percentages read off Figure 1 of Koldas et al. (2024), doi:10.1002/bin.2069 (CC BY-NC), used to test the rules.
+- `data.js` contains percentages read off Figure 1 of Koldas et al. (2024), doi:10.1002/bin.2069 (CC BY-NC), and of Koldas, Sahin & Lechago (2024), doi:10.1002/bin.2046, and values from Table 4 of Özdemir, Sönmez & Koldas (2026), doi:10.1007/s10864-026-09626-x.
+- The group film is lit with `sunrise.exr` and the desk with `interior.exr`, HDRI files shipped with Blender (CC0).

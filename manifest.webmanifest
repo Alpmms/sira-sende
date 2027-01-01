@@ -17,5 +17,15 @@
    "sizes": "512x512",
    "type": "image/png"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "Grup · Group",
+   "url": "index.html#home-group"
+  },
+  {
+   "name": "Hoca portalı · Research portal",
+   "url": "portal.html"
+  }
  ]
 }

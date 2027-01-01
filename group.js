@@ -1,0 +1,31 @@
+/* One phone, two to four children. Every child has an own draft session; the phone passes from draft to draft after each trial.
+   S.draft is always the child whose turn it is, S.group.wait holds the others. */
+window.makeGroup = x => {
+  const { t, esc, S, btn, sw, art, avOf, P, sug, pools, head, begin, finish, save, pc, E, log, lvl0, FX, cur } = x, MAXG = 4; let pick = null, seat = true, ok = false;
+  const G = () => S().group, L = id => S().learners.find(l => l.id === id), all = () => (S().draft ? [S().draft, ...G().wait] : G().wait), of = id => all().find(d => d.lid === id), done = d => d.i >= d.plan.length;
+  const next = l => { const g = sug(l), p = P(l.proto); return l.demo && g.phase === 'baseline' ? { phase: 'training', step: p.steps[0].id } : g; }, why = l => { const g = next(l); return g.phase === 'baseline' ? 'gr.base' : pools(l, g.phase).short ? 'fewCards' : ''; };
+  const ANG = { 2: [90, -90], 3: [90, 180, -90], 4: [90, 180, 180, -90] };
+  function vGroup() {
+    const ls = S().learners, can = ls.filter(l => !why(l)); if (!pick) pick = can.slice(0, 2).map(l => l.id); pick = pick.filter(id => can.some(l => l.id === id));
+    const open = S().draft; return `<div class="grhead"><img alt="" src="ui/group.webp"></div><h1>${t('gr.t')}</h1><p>${t('gr.lead')}</p>${open ? `<p><a class="btn go" href="#session">${t('hm.resume')}</a></p>` : ''}<div class="two w"><div><h2>${t('gr.pick')}</h2><div class="list">${ls.map(l => { const w = why(l), on = pick.includes(l.id), n = pick.indexOf(l.id); return `<label class="${w ? 'off' : ''}">${art(avOf(l), 'face')}<span class="grow"><b>${esc(l.code)}</b><br><small>${w ? t(w) : head(P(l.proto), next(l))}</small></span>${on ? `<b class="ord">${n + 1}</b>` : ''}<input type="checkbox" class="sw" role="switch" data-g="${esc(l.id)}" aria-label="${esc(l.code)}"${on ? ' checked' : ''}${w || (!on && pick.length >= MAXG) ? ' disabled' : ''}></label>`; }).join('')}</div><p class="s">${t('gr.order')}</p></div>
+    <div><div class="list">${sw('gseat', t('gr.seat'), seat)}${sw('gok', t('gr.ok'), ok)}</div><button class="btn go big" data-a="gstart" ${pick.length < 2 || !ok || open ? 'disabled' : ''}>${t('begin')}</button><p class="note" style="margin-top:14px">${t('gr.ev')} <a href="https://doi.org/10.1007/s40617-018-0234-z">Croner et al. (2018)</a></p><p><a href="#home-learners">${t('le.new')}</a></p></div></div>`;
+  }
+  function start() {
+    const ds = pick.map((id, i) => { const l = L(id), d = begin(l, next(l)); d.group = pick.length; d.table = seat ? 'seat' : false; d.seat = seat ? ANG[pick.length][i] : 0; return d; });
+    S().group = { ids: pick.slice(), hist: [], wait: ds.slice(1) }; S().draft = ds[0]; ok = false; log('group', pick.map(id => L(id).code).join(', '));
+  }
+  function to(id) { const g = G(), d = of(id); if (d === S().draft) return; g.wait = all().filter(q => q !== d); S().draft = d; }
+  const after = id => { const g = G(), k = g.ids.length, i = g.ids.indexOf(id); for (let j = 1; j <= k; j++) { const n = g.ids[(i + j) % k], d = of(n); if (d && !done(d)) return n; } return null; };
+  function passed() { const g = G(); if (!g) return; g.hist.push(S().draft.lid); const n = after(S().draft.lid); if (n) to(n); }
+  function back() { /* true when the step back belongs to another child's turn */
+    const g = G(), d = S().draft; if (!g || d.rec[d.i] || d.said) return false; let id; do { id = g.hist.pop(); } while (id && !of(id)); if (!id) { all().forEach(q => { if (q.warm != null) q.warm = null; }); return true; } to(id); const q = S().draft; q.i--; q.rec.length = q.i; q.said = true; return true;
+  }
+  function leave() { /* one child stops; the others go on */
+    const g = G(), id = S().draft.lid, n = after(id), left = n && n !== id ? n : null; finish(L(id), true); g.ids = g.ids.filter(q => q !== id); if (left || g.wait.length) { S().draft = null; const nx = left || g.wait[0].lid, d = g.wait.find(q => q.lid === nx); g.wait = g.wait.filter(q => q !== d); S().draft = d; return true; } S().group = null; return false;
+  }
+  function endAll(stopped) { const ds = G().ids.map(of); ds.forEach(d => { S().draft = d; finish(L(d.lid), stopped && !done(d)); }); S().group = null; S().draft = null; }
+  const seats = () => { const g = G(); if (!g) return ''; const id = S().draft.lid, n = after(id); return `<div class="seats" role="img" aria-label="${esc(t('gr.turn', { x: L(id).code }))}">${g.ids.map(q => `<span class="${q === id ? 'on' : q === n ? 'nx' : ''}${done(of(q)) ? ' dn' : ''}">${art(avOf(L(q)), 'face')}<small>${esc(L(q).code)}</small></span>`).join('')}</div>`; };
+  function vEnd() { const g = G(), f = Math.min(...g.ids.map(id => lvl0(L(id)))); return `<div class="run end"><section class="board" style="display:grid;justify-items:center;gap:4px;padding-block:14px">${f ? FX.canvas('cheer', 'hero3') : art('cheer', 'hero3')}<b style="font-size:1.6rem">${t('gr.end')}</b></section><div class="mid" style="margin-top:10px"><div class="nowb" style="margin-bottom:16px"><b>${t('give')}</b></div><div class="list">${g.ids.map(id => { const l = L(id), p = P(l.proto), d = of(id), s = E.score(p, d.plan, d.rec), n = sug(l, { ...d, pct: s.pct, date: x.today() }); return `<div>${art(avOf(l), 'face')}<span class="grow"><b>${esc(l.code)}</b>${l.likes ? `: ${esc(l.likes)}` : ''}<br><small>${t('next')}: ${head(p, n)}</small></span><b>${pc(s.pct)}</b></div>`; }).join('')}</div></div><div class="foot">${btn('gsave', t('gr.save'), 'go big')}<div class="row">${btn('undo', t('undo'), 'plain')}${btn('discard', t('discard'), 'plain del')}</div></div></div>`; }
+  return { vGroup, vEnd, seats, passed, back, leave, endAll, start, over: () => G() && all().every(done), who: () => (G() ? L(S().draft.lid).code : ''), calm: l => (G() && S().draft ? Math.min(...G().ids.map(id => lvl0(L(id)))) : lvl0(l)), warm: v => G() && all().forEach(d => { if (d.warm === null) d.warm = v; }),
+    change: e => { if (e.dataset.g) { pick = e.checked ? [...pick, e.dataset.g] : pick.filter(q => q !== e.dataset.g); return true; } if (e.id === 'gseat') { seat = e.checked; return true; } if (e.id === 'gok') { ok = e.checked; return true; } return false; }, forget: id => { const g = G(); if (g && g.ids.includes(id)) { S().group = null; S().draft = null; } } };
+};

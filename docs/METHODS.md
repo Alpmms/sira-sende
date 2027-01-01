@@ -27,6 +27,12 @@ All four saturate when A and B do not overlap. They do not measure the size of a
 
 **Table mode.** `face_to_face` = 1 when the cards were turned towards the child on a device lying between the two. Card numbers in the adult's instructions are then counted from the adult's side; `target_position` in the data is always from the child's side.
 
+**Groups.** `group_size` = 2 to 4 when trials alternated between children on one device. Each child's session is an ordinary session of that child's own protocol; only the order of trials is shared. When one child's trials are finished the others go on. Neither source article tested this. Evidence is mixed: in a pilot with pairs, three of four participants acquired more targets one to one (Croner et al. 2018, doi:10.1007/s40617-018-0234-z); a meta-analysis for preschool children found no significant difference between individual and group intervention (Tachibana et al. 2018, doi:10.1371/journal.pone.0196272). Children can also learn from watching, so a group contaminates another child's baseline: the app does not offer baseline sessions in a group, and in a multiple-probe design participants who still wait for training should not sit in. Do not mix group and one-to-one sessions within a phase.
+
+**Published data in the portal.** `published-data.csv` holds points read off Figure 1 of each teaching article, rounded to the axis marks. In "What is this?" asking and naming are separate columns and `percent_correct` is their sum.
+
+**Research copies.** Session days are counted from the learner's first session (day 1). The learner code, notes, reasons, places, dates, own words and photos are left out; own cards are numbered. A record keeps a random identifier so that a later copy replaces an earlier one. With few participants a record may still be recognisable to somebody who knows the child. In most countries these are health data of a child: collecting them needs a lawful basis, informed consent and ethics approval.
+
 **Quick card check.** Three probes per card with other cards in between. When a protocol needs no unknown cards, a card is dropped after its first miss, so its status stays open instead of "unknown".
 
 **Real-life moments** (`real-life.csv`) are reported by the adult: date, help or no help, place, note. They are uncontrolled reports, not probes of generalization.
@@ -55,4 +61,4 @@ All four saturate when A and B do not overlap. They do not measure the size of a
 
 `learner` code · `sample_learner` 1 = made-up sample · `protocol_id`, `protocol_name` · `session` · `phase` · `step` step id from the protocol file · `stopped` 1 = ended at the child's wish · `trial` · `trial_type` id from the protocol file · `cards` left to right, English names · `target_position` card the trial is about, 0 = none · `response` id from the protocol file · `asked_about_known_card` · `seconds_to_record` from the adult pressing "Said it" to recording, **not** the child's latency · `child_tap_ms` time to the child's own tap, only with talk buttons · `observer_response` · `ti_*` 1 yes, 0 no, x not applicable
 
-`sessions.csv` adds `percent_correct`, `percent_with_partial`, `counted_trials`, `response_counts`, `incorrect_in_uncounted_trials`, agreement, integrity, departure reason, seed, `protocol_fingerprint`, `plan_fingerprint`, `answer_mode`, `warmup_done`, `excluded_reason` and `note`.
+`sessions.csv` adds `percent_correct`, `percent_with_partial`, `counted_trials`, `response_counts`, `incorrect_in_uncounted_trials`, agreement, integrity, departure reason, seed, `protocol_fingerprint`, `plan_fingerprint`, `answer_mode`, `group_size`, `warmup_done`, `excluded_reason` and `note`.

@@ -8,7 +8,9 @@
   const bar = (f, at, v) => { note(f, at, .7, v); note(f * 4, at, .16, v * .22); }; // marimba-like bar
   const WIN = [() => [523, 659, 784, 1047].forEach((f, i) => bar(f, i * .13, .2)), () => [420, 560, 500, 700, 640].forEach((f, i) => note(f, i * .12, .16, .16, 'sine', f * 1.7)), () => { note(1175, 0, 1.4, .09); note(1568, .22, 1.6, .08); note(2350, .22, .7, .02); }, () => {}];
   const S = { card: () => { brush(0, .13, .1, 1500); note(190, .07, .13, .16); }, tok: () => { note(330, 0, .11, .2, 'triangle'); note(165, 0, .14, .16); }, pop: () => note(300, 0, .12, .16, 'sine', 620), tap: () => note(520, 0, .07, .08), tick: () => note(900, 0, .03, .035, 'triangle'), end: () => [392, 523, 659, 523, 784].forEach((f, i) => bar(f, i * .19, .15)), giggle: () => [500, 620, 560, 700].forEach((f, i) => note(f, i * .09, .1, .11, 'sine', f * 1.2)), fall: () => note(420, 0, .2, .07, 'sine', 210) };
-  function play(n, vol, o) { try { if (n === 'win' && o && o.voice) { const a = new Audio(o.voice); a.volume = Math.min(1, vol); a.play().catch(() => {}); return; } if (!ctx()) return; out.gain.value = Math.max(0, Math.min(1, vol)); (n === 'win' ? WIN[(o && o.win) || 0] || WIN[0] : S[n])(); } catch (e) {} }
+  /* an open audio engine keeps the sound chip awake: close it three seconds after the last sound, and when the page is hidden */
+  let hush = 0; const rest = () => { if (ac && ac.state === 'running') ac.suspend(); }; document.addEventListener('visibilitychange', () => { if (document.hidden) rest(); });
+  function play(n, vol, o) { clearTimeout(hush); hush = setTimeout(rest, 3000); try { if (n === 'win' && o && o.voice) { const a = new Audio(o.voice); a.volume = Math.min(1, vol); a.play().catch(() => {}); return; } if (!ctx()) return; out.gain.value = Math.max(0, Math.min(1, vol)); (n === 'win' ? WIN[(o && o.win) || 0] || WIN[0] : S[n])(); } catch (e) {} }
 
   /* film strips: a grid of pictures in one file, drawn to a canvas */
   const STRIP = { talk: [6, 560, 480], listen: [5, 560, 464], cheer: [12, 680, 460], hello: [6, 680, 440] }, img = {}, COLS = 3;

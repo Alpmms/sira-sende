@@ -26,6 +26,8 @@
 
 ## Yazara sorulacaklar
 
+Bu soruların kısa hâli hoca portalında (`portal.html`, Makaleler > Yazara sorular) altı dilde yanıtlanabilir.
+
 1. Karşılıklı adlandırmada ölçüt 2.3'te 3, 2.6'da 4 ardışık seans. Hangisi? (Uygulama: 4, ayarlanabilir.)
 2. 7 EO + 3 AO deneme 7×3 + 3×4 = 33 bilinen kart ister; havuz 30 ve her kart bir kez gösterilir deniyor. Hangi kartlar tekrarlandı? (Uygulama: üç kart iki kez.)
 3. "Bu ne?" yüzdesinin paydası 10 deneme mi, 7 EO denemesi mi? (Uygulama: 7; AO ayrı.)
@@ -34,3 +36,7 @@
 6. Seans başındaki kolay görevler hangileriydi, sayısı 1 mi 2 mi? (Uygulama: 2, ayarlanabilir; atlanırsa kaydedilir.)
 7. Konuşmayan çocuklar için uygulamadaki düğmeyle verilen yanıt, sözlü yanıtla aynı davranış sayılabilir mi?
 8. Karşılıklı adlandırmanın Türkçe sözleri: "Ben bir … görüyorum" uygun mu? Kısmi ipucu "Ben bir…" mi olmalı?
+9. "Bu ne?" (bin.2046): metin Karan için 8 öğretim seansı diyor, Şekil 1'de 9 nokta var (19-27. seanslar). Hangisi?
+10. Aynı şekilde Murat'ın son üç seansı %90, %90, %100 okunuyor; ölçüt üç kez %100. Öğretim hangi kurala göre bitti?
+11. İzleme seansları şekilde soru ve ad olarak ayrılmış (ör. %80 + %20). Metindeki "%100 korundu" ikisinin toplamı mı?
+12. Çocuklar grupta, her biri kendi basamağında çalışabilir mi? İki makale de denemedi; uygulamada kayıt `group_size` ile işaretlenir.
